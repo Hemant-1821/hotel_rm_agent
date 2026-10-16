@@ -1,0 +1,19 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:16
+    container_name: hotel-rm-postgres
+    environment:
+      POSTGRES_USER: hotel_rm
+      POSTGRES_PASSWORD: hotel_rm
+      POSTGRES_DB: hotel_rm
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hotel_rm -d hotel_rm"]
+      interval: 5s
+      timeout: 5s
+      retries: 5

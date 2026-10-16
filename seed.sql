@@ -1,0 +1,2 @@
+-- Intentionally empty. Reservation data is loaded by the ETL pipeline (etl/pipeline.py);
+-- this file exists so the docker-compose init step succeeds.
